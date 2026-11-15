@@ -60,7 +60,7 @@ html {
 
 
 :root {
-    --color-primary: black;
+    --color-primary: red;
     --color-secondary: #666666;
     --color-muted: #888888;
     --color-border: #dddddd;
