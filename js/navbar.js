@@ -104,72 +104,61 @@ if (
     );
 
 
-    /* ==================================================
-       CLIC SUR UN LIEN
-       
-       Le menu reste ouvert lors du changement
-       de page.
-
-       Il se ferme uniquement si le lien correspond
-       à la page actuellement affichée.
-    ================================================== */
-
-    mobileMenu
-        .querySelectorAll("a")
-        .forEach(link => {
-
-            link.addEventListener(
-                "click",
-                () => {
-
-                    const currentPage =
-                        window.location.pathname.split("/").pop() ||
-                        "index.html";
-
-                    const linkPage =
-                        link.getAttribute("href").split("/").pop();
-
-                    if (linkPage === currentPage) {
-
-                        closeMenu();
-
-                    }
-
-                }
-            );
-
-        });
 
 
-    /* ==================================================
-       FERMETURE AVEC ESC
-    ================================================== */
 
-    document.addEventListener(
-        "keydown",
-        event => {
 
-            if (
-                event.key === "Escape" &&
-                mobileMenu.classList.contains("active")
-            ) {
+/* ==================================================
+   CLIC SUR UN LIEN
+
+   Le menu reste ouvert lors du changement
+   de page.
+
+   Il se ferme uniquement si le lien correspond
+   à la page actuellement affichée.
+================================================== */
+
+mobileMenu
+    .querySelectorAll("a")
+    .forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            const currentPage =
+                window.location.pathname.replace(/\/$/, "") || "/";
+
+            const linkPage =
+                new URL(link.href).pathname.replace(/\/$/, "") || "/";
+
+            if (linkPage === currentPage) {
 
                 closeMenu();
 
             }
 
-        }
-    );
+        });
+
+    });
+
+
+/* ==================================================
+   FERMETURE AVEC ESC
+================================================== */
+
+document.addEventListener("keydown", event => {
+
+    if (
+        event.key === "Escape" &&
+        mobileMenu.classList.contains("active")
+    ) {
+
+        closeMenu();
+
+    }
+
+});
 
 }
-
-
-
-
-
-
-
-
 
 
 
